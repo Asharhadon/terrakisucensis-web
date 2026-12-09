@@ -29,3 +29,5 @@ Statický web Združenia Terra Kisucensis. Nasadzuje sa automaticky na Vercel po
 | `img/` | erb a obrázky dizajnu |
 
 Každá zmena sa ukladá do histórie repozitára a dá sa kedykoľvek vrátiť.
+
+Web: https://terrakisucensis.eu (záloha: https://terrakisucensis.vercel.app)
