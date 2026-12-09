@@ -1,0 +1,105 @@
+media:
+  input: zbornik
+  output: /zbornik
+
+content:
+  - name: texty
+    label: Texty stránky
+    type: file
+    path: data/texty.json
+    format: json
+    fields:
+      - { name: uvod_nadpis, label: Úvod – nadpis, type: string }
+      - { name: uvod_podnadpis, label: Úvod – žltý podnadpis, type: string }
+      - { name: uvod_text, label: Úvod – text, type: text }
+      - { name: o_nas_nadpis, label: O nás – nadpis, type: string }
+      - { name: o_nas_text, label: O nás – text (odseky oddeľte prázdnym riadkom), type: text }
+      - { name: zbornik_text, label: Zborník – úvodný text, type: text }
+      - { name: kontakt_text, label: Kontakt – text, type: text }
+
+  - name: zborniky
+    label: Zborníky
+    type: file
+    path: data/zborniky.json
+    format: json
+    list: true
+    fields:
+      - { name: rocnik, label: Ročník (napr. VII.), type: string, required: true }
+      - { name: rok, label: Rok vydania, type: string }
+      - { name: nazov, label: Názov (nepovinné), type: string }
+      - { name: popis, label: Krátky popis (napr. počet strán), type: string }
+      - { name: pdf, label: PDF na stiahnutie, type: file }
+      - { name: velkost, label: Veľkosť súboru (napr. 1,8 MB), type: string }
+      - name: obsah
+        label: Obsah ročníka
+        type: object
+        list: true
+        fields:
+          - { name: titul, label: Názov príspevku, type: string }
+          - { name: autor, label: Autor, type: string }
+
+  - name: cinnost
+    label: Činnosť – karty
+    type: file
+    path: data/cinnost.json
+    format: json
+    list: true
+    fields:
+      - { name: stitok, label: Štítok (napr. od roku 2024), type: string }
+      - { name: nazov, label: Nadpis, type: string }
+      - { name: text, label: Text, type: text }
+
+  - name: konferencie
+    label: Konferencie a semináre
+    type: file
+    path: data/konferencie.json
+    format: json
+    list: true
+    fields:
+      - { name: rok, label: Rok, type: string }
+      - { name: nazov, label: Názov a miesto, type: string }
+
+  - name: milniky
+    label: Míľniky (O nás)
+    type: file
+    path: data/milniky.json
+    format: json
+    list: true
+    fields:
+      - { name: datum, label: Dátum, type: string }
+      - { name: text, label: Text, type: string }
+
+  - name: publikacie
+    label: Ďalšie publikácie
+    type: file
+    path: data/publikacie.json
+    format: json
+    list: true
+    fields:
+      - { name: nazov, label: Názov, type: string }
+      - { name: rok, label: Rok, type: string }
+
+  - name: linky
+    label: Zaujímavé linky
+    type: file
+    path: data/linky.json
+    format: json
+    list: true
+    fields:
+      - { name: nazov, label: Názov, type: string }
+      - { name: url, label: Adresa (https://…), type: string }
+      - { name: popis, label: Popis, type: string }
+
+  - name: kontakt
+    label: Kontakt
+    type: file
+    path: data/kontakt.json
+    format: json
+    fields:
+      - { name: nazov, label: Názov združenia, type: string }
+      - { name: adresa, label: Adresa, type: string }
+      - { name: telefon, label: Telefón, type: string }
+      - { name: email, label: E-mail, type: string }
+      - { name: ico, label: IČO, type: string }
+      - { name: banka, label: Banka, type: string }
+      - { name: iban, label: IBAN, type: string }
